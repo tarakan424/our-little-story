@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e9e7">
+<title>Наша история — для Софии</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+:root{--ink:#49363b;--muted:#8e747a;--rose:#c87983;--rose2:#e7aeb2;--paper:#fffaf4;--line:#ead8d1;--shadow:0 22px 70px #71454b20}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Manrope, sans-serif;background:radial-gradient(circle at 15% 15%,#fff7f0 0,transparent 34%),radial-gradient(circle at 85% 80%,#f5dadd 0,transparent 32%),linear-gradient(135deg,#f6e9e4,#f9f1e9 50%,#f2dfe1);overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.hidden{display:none!important}
+#intro{z-index:1;min-height:100svh;display:grid;place-items:center;padding:24px;position:relative;overflow:hidden}
+.intro-note{position:absolute;top:7%;font-family:'Cormorant Garamond',serif;font-size:clamp(17px,3vw,24px);letter-spacing:.12em;color:#9a777c;text-align:center}
+.envelope-wrap{width:min(430px,88vw);text-align:center;position:relative;z-index:2}
+.envelope-hint{font-family:'Cormorant Garamond',serif;font-size:25px;margin:0 0 26px;color:#76565d}
+.envelope{height:260px;width:100%;position:relative;border:0;background:transparent;filter:drop-shadow(0 18px 22px #79444b2c);transition:transform .3s}
+.envelope:focus-visible{outline:3px solid #c87983;outline-offset:8px;border-radius:12px}
+.env-back{position:absolute;inset:12px 0 0;background:#dba4a3;border-radius:8px}
+.env-front{position:absolute;inset:45px 0 0;background:linear-gradient(145deg,#f4d5cc,#e9b8b6);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:0 0 8px 8px}
+.env-flap{position:absolute;inset:12px 0 auto;height:150px;background:linear-gradient(145deg,#f9e6dc,#eac1bb);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease;z-index:4}
+.env-letter{position:absolute;left:7%;width:86%;height:180px;bottom:8px;background:var(--paper);border-radius:5px;z-index:2;display:grid;place-items:center;padding:20px;font-family:'Cormorant Garamond',serif;font-size:26px;color:#8b5962;transition:transform .9s ease}
+.seal{position:absolute;z-index:5;left:50%;top:54%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e9a5a8,#ad5264);color:#fff4ed;font-size:27px;box-shadow:0 5px 12px #783c4a55;transition:opacity .4s}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .env-letter{transform:translateY(-150px);z-index:5}
+.envelope.open .seal{opacity:0}
+.envelope.shake1{animation:shake .5s}
+.envelope.shake2{animation:shake .28s}
+@keyframes shake{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-8px) rotate(-2deg)}40%{transform:translateX(8px) rotate(2deg)}60%{transform:translateX(-6px) rotate(-1deg)}80%{transform:translateX(6px) rotate(1deg)}}
+.tap-count{color:#9c777d;font-size:13px;margin-top:20px;letter-spacing:.08em}
+#photo-drift{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1s ease;}
+#photo-drift.visible{opacity:1}
+.drift-photo{position:absolute;left:var(--left);top:var(--top);width:var(--size);height:var(--height);object-fit:cover;border:5px solid rgba(255,252,247,.9);border-bottom-width:15px;border-radius:3px;box-shadow:0 12px 35px #70464b26;opacity:0;filter:saturate(.78) contrast(.96);transform:rotate(var(--tilt));animation:photoFloat var(--duration) linear var(--delay) infinite;}
+@keyframes photoFloat{0%{opacity:0;transform:translate3d(0,22vh,0) rotate(var(--tilt)) scale(.88)}10%{opacity:.30}80%{opacity:.25}100%{opacity:0;transform:translate3d(var(--sway),-125vh,0) rotate(calc(var(--tilt) + 13deg)) scale(1.04)}}
+#flash{position:fixed;inset:0;background:#fff9f4;z-index:20;pointer-events:none;opacity:0}
+#flash.burst{animation:flash .95s ease}
+@keyframes flash{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
+#book{position:relative;z-index:1;min-height:100svh;padding:24px 16px 50px;display:flex;align-items:center;justify-content:center}
+.book-shell{width:min(900px,100%);position:relative;z-index:1}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 14px;max-width:760px;color:#98777c;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.progress{height:3px;background:#e8d3d0;border-radius:10px;overflow:hidden;max-width:760px;margin:0 auto 18px}
+.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c87983,#e9b9b4);transition:width .4s}
+.page{max-width:760px;margin:auto;background:linear-gradient(145deg,#fffdf9,#fff8f1);border:1px solid #fff;border-radius:18px;padding:clamp(22px,5vw,52px);box-shadow:var(--shadow);position:relative;overflow:hidden;animation:pageIn .65s ease both}
+.page:before{content:"";position:absolute;inset:12px;border:1px solid #f0dfd8;border-radius:12px;pointer-events:none}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#b07b81;margin:0 0 12px}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600}
+h1{font-size:clamp(38px,7vw,62px);line-height:.98;margin:0 0 18px;color:#68474e}
+h2{font-size:clamp(31px,5vw,43px);line-height:1.05;margin:0 0 18px;color:#68474e}
+h3{font-size:25px;margin:0 0 8px;color:#79555d}
+.lead{font-family:'Cormorant Garamond',serif;font-size:clamp(21px,3vw,27px);line-height:1.38;color:#76585d}
+.copy{line-height:1.85;color:#725d60;font-size:15px;white-space:pre-line}
+.date{font-size:12px;letter-spacing:.1em;color:#b17d83;text-transform:uppercase;margin-bottom:10px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,#e8cfca,transparent);margin:24px 0}
+.memory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:24px 0}
+.memory{background:#fffdfb;border:1px solid #ecdcd6;border-radius:12px;padding:10px;box-shadow:0 8px 20px #8a59600d}
+.media-slot{height:190px;border:1.5px dashed #d9b7b5;border-radius:9px;background:linear-gradient(145deg,#fbf0eb,#fffaf6);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;position:relative;overflow:hidden;color:#a47c80}
+.media-slot.tall{height:240px}
+.media-slot img,.media-slot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media-slot .placeholder-icon{font-size:30px;margin-bottom:8px}
+.media-slot strong{font-size:12px;color:#946b72}
+.media-slot small{font-size:10px;margin-top:5px}
+.media-slot input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.memory-caption{font-family:'Cormorant Garamond',serif;font-size:19px;color:#79575e;margin:10px 2px 2px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0}
+.timebox{background:#f9eeeb;border:1px solid #efdbd7;border-radius:10px;padding:13px 5px;text-align:center}
+.timebox b{display:block;font-family:'Cormorant Garamond',serif;font-size:clamp(24px,5vw,36px);color:#9b626b;font-weight:600;font-variant-numeric:tabular-nums}
+.timebox span{font-size:10px;color:#9b7a7e;text-transform:uppercase;letter-spacing:.08em}
+.quote{border-left:2px solid #d99da2;padding:5px 0 5px 18px;margin:22px 0;color:#89666b;font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.4}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:760px;margin:18px auto 0}
+.nav button{border:1px solid #dcb8b5;background:#fffaf6;color:#875b63;border-radius:999px;padding:12px 22px;transition:.2s}
+.nav button.primary{background:linear-gradient(135deg,#c77d86,#d9959a);color:white;border:0;box-shadow:0 7px 18px #b66d782c}
+.nav button:hover{transform:translateY(-2px);filter:brightness(1.02)}
+.nav button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.nav-note{font-size:11px;color:#a4888b}
+#heart-transition{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden;display:none;background:rgba(255,246,243,.97);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+#heart-transition.active{display:block;animation:veilIn .28s ease-out both}
+#heart-transition::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,rgba(255,255,255,.12),rgba(230,174,178,.24));pointer-events:none}
+.floating-heart{position:absolute;left:var(--x);top:var(--y);font-size:var(--size);line-height:1;color:var(--heart);opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(var(--rot));filter:drop-shadow(0 8px 14px #a45d6930);animation:heartPop var(--dur) cubic-bezier(.16,.82,.25,1) var(--delay) both}
+@keyframes veilIn{from{opacity:0}to{opacity:1}}
+@keyframes heartPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.08) rotate(var(--rot))}45%{opacity:1;transform:translate(-50%,-50%) scale(1.18) rotate(calc(var(--rot) * -.25))}72%{opacity:1;transform:translate(-50%,-50%) scale(.94) rotate(0)}100%{opacity:.98;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+.final-sign{font-family:'Cormorant Garamond',serif;font-size:28px;color:#a15f6b;text-align:right;margin-top:28px}
+footer{text-align:center;color:#a8898c;font-size:11px;margin:24px 0 0}
+@media(max-width:520px){.envelope{height:220px}.env-flap{height:125px}.env-letter{height:155px;font-size:23px}.memory-grid{grid-template-columns:1fr 1fr}.media-slot{height:145px}.media-slot.tall{height:190px}.page{border-radius:13px}.nav button{padding:11px 15px}.nav-note{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Музыкальный плеер воспоминаний */
+#memory-player {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  width: min(420px, calc(100% - 28px));
+  padding: 13px 16px;
+  border: 1px solid #ead5d0;
+  border-radius: 16px;
+  background: rgba(255, 250, 246, .94);
+  box-shadow: 0 10px 35px #71454b20;
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.music-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f4e1df;
+  color: #a15f6b;
+  font-size: 19px;
+}
+
+.music-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.music-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  color: #79555d;
+}
+
+.music-subtitle {
+  font-size: 10px;
+  color: #a4888b;
+  margin-top: 2px;
+}
+
+#memory-audio {
+  width: 100%;
+  height: 30px;
+  margin-top: 5px;
+}
+
+@media(max-width:520px) {
+  #memory-player {
+    bottom: 8px;
+    padding: 10px;
+  }
+
+  #book {
+    padding-bottom: 100px;
+  }
+}
+/* Рукописные заметки */
+.handwritten-note{display:inline-block;max-width:280px;margin:18px 0 4px 8px;padding:9px 16px 11px;background:#fff0b8;color:#876b50;font-family:'Caveat',cursive;font-size:clamp(21px,3vw,27px);line-height:1.05;transform:rotate(-2deg);box-shadow:2px 5px 12px #80634a18;position:relative;z-index:1}
+.handwritten-note:after{content:'♡';position:absolute;right:8px;bottom:-12px;font-size:19px;color:#c87983}
+/* Лёгкий эффект старой киноплёнки */
+#film-overlay{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.32;background:radial-gradient(ellipse at center,transparent 55%,rgba(75,42,44,.13) 100%)}
+#film-overlay:before{content:"";position:absolute;inset:0;opacity:.17;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");background-size:180px 180px;mix-blend-mode:multiply}
+#film-overlay:after{content:"";position:absolute;inset:0;opacity:.18;background:repeating-linear-gradient( to bottom,transparent 0,transparent 5px,rgba(90,54,48,.07) 6px,transparent 7px);}
+/* Финальная страница-коллаж */
+.final-screen{text-align:center;padding:8px 0 4px}
+.final-screen .lead{max-width:620px;margin:0 auto 18px}
+.final-collage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:24px auto;max-width:650px}
+.final-collage img{width:100%;height:clamp(95px,18vw,175px);object-fit:cover;border:5px solid #fff;border-bottom-width:13px;box-shadow:0 6px 18px #70464b20;transform:rotate(var(--tilt));border-radius:2px}
+.final-collage img:nth-child(3n+2){transform:rotate(calc(var(--tilt) * -1)) translateY(8px)}
+.final-empty{padding:24px;border:1px dashed #d9b7b5;border-radius:12px;color:#a47c80;font-size:13px;margin:20px 0}
+.final-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.final-actions button{border:1px solid #dcb8b5;background:#fffaf6;color:#875b63;border-radius:999px;padding:12px 22px}
+.final-actions button.primary{background:linear-gradient(135deg,#c77d86,#d9959a);color:#fff;border:0}
+@media(max-width:520px){.final-collage{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Кнопка добавления фотографий Софией */
+.final-upload-button {
+  display: inline-block;
+  margin: 18px auto;
+  padding: 14px 25px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c77d86, #d9959a);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 7px 18px #b66d782c;
+  transition: .25s;
+}
+
+.final-upload-button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.05);
+}
+
+/* Фотографии, добавленные на финальном экране */
+.sofia-photo {
+  background: #fff;
+  padding: 7px;
+  border-bottom: 12px solid #fff;
+  box-shadow: 0 6px 18px #70464b20;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.sofia-photo img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.sofia-photo:nth-child(odd) {
+  transform: rotate(-2deg);
+}
+
+.sofia-photo:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+/* Просмотр фотографий на весь экран */
+#photo-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  background: rgba(35, 22, 27, .88);
+  backdrop-filter: blur(10px);
+  cursor: zoom-out;
+}
+
+#photo-viewer.active {
+  display: flex;
+  animation: viewerFade .25s ease;
+}
+
+#photo-viewer img {
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+  border: 7px solid #fffaf4;
+  border-radius: 5px;
+  box-shadow: 0 15px 60px #0008;
+  cursor: default;
+  animation: photoAppear .3s ease;
+}
+
+#photo-viewer-close {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  width: 45px;
+  height: 45px;
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+  background: #fff2;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+#photo-viewer-close:hover {
+  background: #ffffff35;
+}
+
+@keyframes viewerFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes photoAppear {
+  from {
+    opacity: 0;
+    transform: scale(.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media(max-width: 520px) {
+  #photo-viewer {
+    padding: 15px;
+  }
+}
+.photo-hint {
+  text-align: center;
+  font-size: 10px;
+  color: #b08b90;
+  margin: 7px 0 2px;
+  letter-spacing: .03em;
+  font-style: italic;
+}
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="intro">
+  <div class="intro-note">ОДНА ИСТОРИЯ · ДВА ЧЕЛОВЕКА · МНОГО ВОСПОМИНАНИЙ</div>
+  <div class="envelope-wrap">
+    <p class="envelope-hint">Для тебя, София…</p>
+    <button class="envelope" id="envelope" aria-label="Открыть письмо">
+      <span class="env-back"></span><span class="env-letter">Здесь собрано<br>немного нашего мира ♡</span>
+      <span class="env-front"></span><span class="env-flap"></span><span class="seal">♡</span>
+    </button>
+    <div class="tap-count" id="tap-count">НАЖМИ НА КОНВЕРТ · 0 / 3</div>
+  </div>
+</div>
+<div id="flash"></div>
+
+<div id="photo-viewer">
+  <button id="photo-viewer-close" aria-label="Закрыть">×</button>
+  <img id="photo-viewer-image" src="" alt="Увеличенная фотография">
+</div>
+
+<div id="photo-drift" aria-hidden="true"></div>
+<div id="heart-transition"></div>
+<div id="film-overlay" aria-hidden="true"></div>
+<div id="memory-player" class="hidden">
+  <div class="music-icon">♫</div>
+
+  <div class="music-info">
+    <div class="music-title" id="music-title">
+      Музыка наших воспоминаний
+    </div>
+
+    <div class="music-subtitle" id="music-subtitle">
+      Случайная песня для этой страницы
+    </div>
+
+    <audio id="memory-audio" controls preload="none"></audio>
+  </div>
+</div>
+<main id="book" class="hidden">
+ <div class="book-shell">
+  <div class="topline"><span>Наша маленькая книга</span><span id="page-number">01 / 10</span></div>
+  <div class="progress"><span id="progress-fill"></span></div>
+  <article class="page" id="page-content" aria-live="polite"></article>
+  <div class="nav">
+    <button id="prev">← Назад</button>
+    <span class="nav-note">Каждая страница — отдельное воспоминание ♡</span>
+    <button class="primary" id="next">Далее ♥</button>
+  </div>
+  <footer>Сделано с теплом и мыслями о тебе · ♡</footer>
+ </div>
+</main>
+<script>
+  // ===================================
+// ПОДКЛЮЧЕНИЕ SUPABASE
+// ===================================
+
+const SUPABASE_URL = "https://crinxjrhqqrsmwtjifpj.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_rN_NTtz0bWJsVDkJmqDLMQ_87Da7k_j";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+console.log("Supabase подключён!");
+const startDate = new Date(2025, 8, 22, 14, 0, 0); // 22.09.2025, 14:00 за місцевим часом
+// ===================================
+// ФОТОГРАФИИ, КОТОРЫЕ ЗАДАНЫ В КОДЕ
+// ===================================
+
+const fixedMemories = [
+  // 1. Знакомство — 2 фото
+  [
+    { type: "image", src: "photos/page-01/photo-1.jpg", caption: "Наши первые сообщения" },
+    { type: "image", src: "photos/page-01/photo-2.jpg", caption: "Первое воспоминание" }
+  ],
+
+  // 2. Первая прогулка — 2 фото
+  [
+    { type: "image", src: "photos/page-02/photo-1.jpg", caption: "Наша первая прогулка" },
+    { type: "image", src: "photos/page-02/photo-2.jpg", caption: "Тот самый день" }
+  ],
+
+  // 3. Первые отношения — 2 фото
+  [
+    { type: "image", src: "photos/page-03/photo-1.jpg", caption: "Наша первая глава" },
+    { type: "image", src: "photos/page-03/photo-2.jpg", caption: "Тёплое воспоминание" }
+  ],
+
+  // 4. Ссоры летом — 5 фото
+  [
+    { type: "image", src: "photos/page-04/photo-1.jpg", caption: "Один непростой момент" },
+    { type: "image", src: "photos/page-04/photo-2.jpg", caption: "Ещё один момент" },
+    { type: "image", src: "photos/page-04/photo-3.jpg", caption: "Разговор после ссоры" },
+    { type: "image", src: "photos/page-04/photo-4.jpg", caption: "Что мы поняли" },
+    { type: "image", src: "photos/page-04/photo-5.jpg", caption: "После всего" }
+  ],
+
+  // 5. Третья глава — 2 фото
+  [
+    { type: "image", src: "photos/page-05/photo-1.jpg", caption: "Наши парные аватарки" },
+    { type: "image", src: "photos/page-05/photo-2.jpg", caption: "То самое предложение" }
+  ],
+
+  // 6. Первый поцелуй — 1 фото и 1 видео
+  [
+    { type: "image", src: "photos/page-06/photo-1.jpg", caption: "Наш первый поцелуй" },
+    { type: "video", src: "videos/first-kiss.mp4", caption: "Видео этого момента" }
+  ],
+
+  // 7. Мир Софии — 2 фото
+  [
+    { type: "image", src: "photos/page-07/photo-1.jpg", caption: "Твои рисунки" },
+    { type: "image", src: "photos/page-07/photo-2.jpg", caption: "Груша и яблоко" }
+  ],
+
+  // 8. Наши будни — 2 фото
+  [
+    { type: "image", src: "photos/page-08/photo-1.jpg", caption: "Наш долгий звонок" },
+    { type: "image", src: "photos/page-08/photo-2.jpg", caption: "Детские фотографии" }
+  ],
+
+  // 9. Особенное письмо — 2 фото
+  [
+    { type: "image", src: "photos/page-09/photo-1.jpg", caption: "Моё письмо" },
+    { type: "image", src: "photos/page-09/photo-2.jpg", caption: "Твой ответ" }
+  ],
+
+  // 10. Почему именно ты — 2 фото
+  [
+    { type: "image", src: "photos/page-10/photo-1.jpg", caption: "Любимое совместное фото" },
+    { type: "image", src: "photos/page-10/photo-2.jpg", caption: "Ещё одно воспоминание" }
+  ]
+];
+const pages = [
+{
+eyebrow:"01 · Знакомство", date:"22 сентября 2025 · 14:00",
+title:"С того самого сообщения",
+lead:"Кто бы мог подумать, что обычное знакомство так многое изменит?",
+text:"Мы познакомились через Telegram-бота «Дайвинчик». Тогда это было просто новое знакомство, и вряд ли мы могли представить, сколько воспоминаний появится впереди.\n\nНо именно с этого сообщения началась наша история.",
+media:[["Первые сообщения","Добавь скриншот вашей первой переписки"],["Первое воспоминание","Можно добавить фото или другой памятный скриншот"]]
+},
+{
+eyebrow:"02 · Первая прогулка", date:"16 октября 2025 · 16:15",
+title:"Наконец-то встретились",
+lead:"Магазин «День и ночь». Место, с которого наша история началась вживую.",
+text:"Наша первая прогулка. Возможно, тогда мы ещё не знали, сколько раз будем вспоминать наши совместные дни, но этот день точно заслуживает отдельной страницы.",
+media:[["Фото с первой прогулки","Добавь ваше совместное фото"],["Ещё один кадр","Добавь другое фото с той прогулки"]]
+},
+{
+eyebrow:"03 · Первые отношения", date:"12 октября — 4 декабря 2025",
+title:"Наша первая глава",
+lead:"12 октября мы впервые стали парой.",
+text:"Потом было разное: 4 декабря мы расстались, стали немного меньше общаться, а позже снова стали друзьями. Но эта часть нашей истории всё равно осталась важной.",
+media:[["Воспоминание той осени","Добавь фото или скриншот"],["Тёплый момент","Добавь ещё одно воспоминание"]]
+},
+{
+eyebrow:"04 · Непростой период", date:"Лето 2026",
+title:"Не всё было легко",
+lead:"Хотя у нас было много ссор, наша история состояла не только из них.",
+text:"2 июля мы сошлись во второй раз, а 14 июля расстались. После этого мы почти каждый день ссорились, обижались, иногда переставали общаться. Нам обоим было непросто. Но со временем мы находили силы спокойно поговорить и услышать друг друга.\n\nК концу августа ссор стало меньше. Эти воспоминания нужны не для того, чтобы снова грустить, а чтобы помнить: мы тоже проходили через непростые моменты.",
+media:[["Один непростой момент","Добавь скриншот, которым комфортно поделиться"],["Ещё один момент","Добавь скриншот"],["Разговор после ссоры","Добавь скриншот примирения"],["Что мы поняли","Добавь скриншот"],["После всего","Добавь последний скриншот"]]
+},
+{
+eyebrow:"05 · Третья глава", date:"21–30 сентября 2026",
+title:"Мы снова выбрали друг друга",
+lead:"Иногда новая глава начинается с маленького знака.",
+text:"21 сентября мы поставили парные аватарки в Telegram. 27 сентября добавили Ангедину в группу и шутили, будто мы муж и жена, планируем свадьбу и называем друг друга ласковыми прозвищами.\n\n29 сентября в 23:25 я написал тебе большой текст с предложением встречаться в третий раз. А 30 сентября в 7:15 ты согласилась. Так началась наша третья глава.",
+media:[["Наши парные аватарки","Добавь скриншот аватарок"],["То самое сообщение","Добавь скриншот предложения"],["Твой ответ","Добавь скриншот ответа Софии"]]
+},
+{
+eyebrow:"06 · Маленькие большие вещи", date:"29 сентября — 9 октября 2026",
+title:"Моменты, которые я храню",
+lead:"Не все важные воспоминания должны быть большими. Иногда самое ценное — совсем маленькое.",
+text:"29 сентября ты подарила мне чёрную резинку. 6 октября написала мой ник в TikTok на своём стульчике корректором.\n\n7 октября мы впервые пошли за руку. А после того, как я лёг спать, ты написала, как сильно меня любишь и как тебе важно, что я есть в твоей жизни.\n\n9 октября был наш первый поцелуй. А 2 ноября в 17:13 я отправил тебе бицепс-сердце. Да, это тоже исторический момент.",
+media:[["Чёрная резинка","Добавь её фото"],["Твой ник на стульчике","Добавь фото или скриншот"],["Первый поцелуй","Добавь короткое видео, если вам обоим комфортно им делиться"],["Бицепс-сердце","Добавь тот самый скриншот"]]
+},
+{
+eyebrow:"07 · Мир Софии", date:"Твои увлечения",
+title:"Твой творческий мир",
+lead:"Мне нравится видеть то, что создаёшь именно ты.",
+text:"Ты ходишь на рисование, создаёшь собственные работы и даже выступаешь ведущей на школьных мероприятиях. Мне хочется сохранить здесь частичку твоего мира — твои рисунки, сообщения о них и моменты, когда ты делишься со мной тем, что сделала.\n\nЯ помню рисунки груши и яблока, которые ты прислала 7 ноября. И мне нравится, что ты показываешь мне то, чем увлекаешься.",
+media:[["Рисунки Софии","Добавь фото её рисунков"],["Груша и яблоко","Добавь именно эти рисунки"],["Переписка о рисовании","Добавь часть переписки"],["Ещё одна работа","Добавь другой рисунок"]]
+},
+{
+eyebrow:"08 · Наши будни", date:"9–10 ноября 2026",
+title:"Пять часов — и нам всё ещё было о чём говорить",
+lead:"9 ноября мы проговорили по телефону целых пять часов!",
+text:"А на следующий день ты прислала мне свои детские фотографии. Мне дороги не только особенные даты, но и такие обычные моменты: долгие звонки, смешные сообщения, фотографии и ощущение, что даже на расстоянии мы рядом.",
+media:[["Наш звонок","Добавь скриншот звонка"],["Детские фотографии","Добавь фото, которыми София разрешила поделиться"],["Ещё один наш момент","Добавь скриншот или фото"]]
+},
+{
+eyebrow:"09 · Особенное письмо", date:"12 ноября 2026",
+title:"Слова, которые тронули сердце",
+lead:"В тот день я написал тебе письмо, после которого ты расплакалась.",
+text:"Ты сказала, что тебе никогда раньше не писали таких больших и милых писем. И для меня это стало очень особенным моментом.\n\nЯ хочу, чтобы ты знала: за каждым словом стояли настоящие чувства. Я писал не ради красивого эффекта, а потому, что мне хотелось рассказать, насколько ты мне дорога.",
+media:[["Письмо от 12 ноября","Добавь скриншоты или фото своего письма"],["Твой ответ","Добавь скриншот её реакции"]]
+},
+{
+eyebrow:"Последняя страница · Но не последнее воспоминание",
+date:"Для Софии",
+title:"Почему именно ты",
+lead:"Я люблю тебя не за что-то одно. Я люблю тебя за то, какая ты есть.",
+text:"За твоё творчество, за твои рисунки, за твои шутки, за наши долгие разговоры, за маленькие знаки внимания и за все моменты, которые стали нашими.\n\nЗа то, что мы можем скучать друг по другу, даже если не виделись всего день. За то, что рядом с тобой обычные вещи становятся воспоминаниями.\n\nЗдесь я оставлю место для своего большого личного письма — того, в котором смогу сказать всё, что не поместилось ни на одной предыдущей странице.",
+media:[["Самое любимое совместное фото","Добавь ваше фото"],["Ещё одно воспоминание напоследок","Добавь фото или короткое видео"]]
+}
+ ];
+
+// Короткие рукописные фразы на полях каждой главы.
+const handwrittenNotes = [
+  "И кто бы мог подумать? ♡",
+  "Тот день я помню до сих пор",
+  "Это тоже часть нашей истории",
+  "Даже сложное мы пережили",
+  "И снова — мы",
+  "Мелочи, которые бесценны",
+  "Мне нравится твой мир",
+  "Пять часов пролетели незаметно",
+  "Я писал каждое слово от сердца",
+  "И это только начало…"
+];
+
+// ===================================
+// МУЗЫКА ДЛЯ КАЖДОГО ВОСПОМИНАНИЯ
+// ===================================
+
+const musicNames = [
+  "Знакомство",
+  "Первая прогулка",
+  "Первые отношения",
+  "Непростый период",
+  "Третья глава",
+  "Маленькие большие вещи",
+  "Творческий мир Софии",
+  "Наши будни",
+  "Особенное письмо",
+  "Почему именно ты"
+];
+
+const audio = document.getElementById("memory-audio");
+const musicPlayer = document.getElementById("memory-player");
+const musicTitle = document.getElementById("music-title");
+const musicSubtitle = document.getElementById("music-subtitle");
+
+// Для каждой страницы отдельная очередь из 11 песен.
+const musicDecks = Array.from({ length: pages.length }, () => []);
+
+
+function getRandomTrack(pageIndex) {
+  const deck = musicDecks[pageIndex];
+
+  // В каждой папке по 2 песни.
+  if (deck.length === 0) {
+    for (let i = 1; i <= 2; i++) {
+      deck.push(i);
+    }
+
+    // Перемешивание песен.
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+  }
+
+  return deck.pop();
+}
+
+
+function setMemoryMusic(pageIndex) {
+  const trackNumber = getRandomTrack(pageIndex);
+
+  const folder = String(pageIndex + 1).padStart(2, "0");
+  const file = String(trackNumber).padStart(2, "0");
+
+  audio.pause();
+
+  audio.src = `music/${folder}/${file}.mp3`;
+  audio.load();
+
+  musicTitle.textContent = musicNames[pageIndex];
+  musicSubtitle.textContent =
+    `Песня ${trackNumber} из 11 · Случайный выбор`;
+
+  musicPlayer.classList.remove("hidden");
+
+  // Браузер может запретить автоматический запуск.
+  // Тогда песню можно включить кнопкой воспроизведения.
+  audio.play().catch(() => {
+    musicSubtitle.textContent =
+      `Песня ${trackNumber} из 11 · Нажми ▶, чтобы включить`;
+  });
+}
+const intro=document.getElementById('intro'), envelope=document.getElementById('envelope'), tapCount=document.getElementById('tap-count');
+const book=document.getElementById('book'), pageContent=document.getElementById('page-content');
+const flash=document.getElementById('flash'), heartLayer=document.getElementById('heart-transition');
+let taps=0,index=0,transitioning=false;
+const photoDrift=document.getElementById('photo-drift');
+let driftingPhotos=[],photoCursor=0;
+let sofiaPhotos = [];
+
+envelope.addEventListener('click',()=>{
+ if(taps>=3)return;
+ taps++; tapCount.textContent=`НАЖМИ НА КОНВЕРТ · ${taps} / 3`;
+ envelope.classList.remove('shake1','shake2'); void envelope.offsetWidth;
+ if(taps===1)envelope.classList.add('shake1');
+ if(taps===2)envelope.classList.add('shake2');
+ if(taps===3){
+   envelope.classList.add('open');
+   setTimeout(()=>{flash.classList.add('burst');setTimeout(()=>{intro.classList.add('hidden');book.classList.remove('hidden');photoDrift.classList.add('visible');renderPage();window.scrollTo(0,0)},430)},650);
+ }
+});
+
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function mediaCard(item, n) {
+  const isVideo = item.type === "video";
+
+  return `
+    <div class="memory">
+      <div class="media-slot ${n % 3 === 0 ? "tall" : ""}">
+        ${
+          isVideo
+            ? `<video src="${item.src}" controls playsinline preload="metadata"></video>`
+            : `<img src="${item.src}" alt="${escapeHtml(item.caption)}" loading="lazy">`
+        }
+      </div>
+
+<div class="memory-caption">
+  ${escapeHtml(item.caption)}
+</div>
+
+${!isVideo ? `
+  <div class="photo-hint">
+    ♡ Нажми на фото, чтобы увеличить
+  </div>
+` : ""}
+    </div>
+  `;
+}
+
+// ===================================
+// УВЕЛИЧЕНИЕ ФОТОГРАФИЙ
+// ===================================
+
+const photoViewer = document.getElementById("photo-viewer");
+const photoViewerImage = document.getElementById("photo-viewer-image");
+const photoViewerClose = document.getElementById("photo-viewer-close");
+
+// Открытие фотографии
+pageContent.addEventListener("click", (event) => {
+  const photo = event.target.closest(".media-slot img");
+
+  if (!photo) return;
+
+  photoViewerImage.src = photo.src;
+  photoViewerImage.alt = photo.alt;
+  photoViewer.classList.add("active");
+  document.body.style.overflow = "hidden";
+});
+
+// Закрытие фотографии
+function closePhotoViewer() {
+  photoViewer.classList.remove("active");
+  document.body.style.overflow = "";
+  photoViewerImage.src = "";
+}
+
+photoViewerClose.addEventListener("click", closePhotoViewer);
+
+// Закрытие нажатием на затемнённый фон
+photoViewer.addEventListener("click", (event) => {
+  if (event.target === photoViewer) {
+    closePhotoViewer();
+  }
+});
+
+// Закрытие клавишей Escape
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && photoViewer.classList.contains("active")) {
+    closePhotoViewer();
+  }
+});
+
+function renderPage(){
+ const p=pages[index];
+ let timer='';
+ if(index===0){
+  timer=`<div class="divider"></div><h3>Сколько времени прошло с момента нашего знакомства</h3><div class="timer" id="timer">
+   <div class="timebox"><b id="days">—</b><span>дней</span></div>
+   <div class="timebox"><b id="hours">—</b><span>часов</span></div>
+   <div class="timebox"><b id="minutes">—</b><span>минут</span></div>
+   <div class="timebox"><b id="seconds">—</b><span>секунд</span></div>
+  </div><p class="copy">С 22 сентября 2025 года, 14:00 — и этот счётчик продолжает идти.</p>`;
+ }
+ const memories = fixedMemories[index]
+  .map((item, n) => mediaCard(item, n))
+  .join("");
+ pageContent.innerHTML=`<p class="eyebrow">${p.eyebrow}</p><div class="date">${p.date}</div><h2>${p.title}</h2><p class="lead">${p.lead}</p><div class="divider"></div><p class="copy">${p.text}</p><div class="handwritten-note">${handwrittenNotes[index]||"Ещё один наш момент ♡"}</div>${timer}<div class="memory-grid">${memories}</div>${index===pages.length-1?'<div class="quote">«Наша история продолжается. И я хочу беречь каждый хороший момент, который ждёт нас впереди».</div><div class="final-sign">С любовью, от меня ♡</div>':''}`;
+ document.getElementById('page-number').textContent=`${String(index+1).padStart(2,'0')} / ${String(pages.length).padStart(2,'0')}`;
+ document.getElementById('progress-fill').style.width=`${(index+1)/pages.length*100}%`;
+ document.getElementById('prev').disabled=index===0;
+ document.getElementById('next').textContent=index===pages.length-1?'В начало ↺':'Далее ♥';
+ if(index===0)updateTimer();
+
+// Выбираем случайную песню для текущего воспоминания.
+setMemoryMusic(index);
+}
+
+// ===================================
+// ФОТОГРАФИИ, КОТОРЫЕ ДОБАВИТ СОФИЯ
+// ===================================
+
+async function loadSofiaPhotos() {
+  const grid = document.getElementById("sofia-photo-grid");
+
+  if (!grid) return;
+
+  const { data: sessionData } =
+    await supabaseClient.auth.getSession();
+
+  if (!sessionData.session) {
+    grid.innerHTML = "";
+    return;
+  }
+
+  const { data: photos, error } = await supabaseClient
+    .from("photos")
+    .select("*")
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error("Ошибка получения фотографий:", error);
+    grid.textContent = "Не удалось загрузить фотографии.";
+    return;
+  }
+
+  grid.innerHTML = "";
+
+  for (const photo of photos) {
+    const { data, error: urlError } = await supabaseClient
+      .storage
+      .from("sofia-photos")
+      .createSignedUrl(photo.file_path, 3600);
+
+    if (urlError) {
+      console.error("Ошибка создания ссылки:", urlError);
+      continue;
+    }
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "sofia-photo";
+
+    const img = document.createElement("img");
+    img.src = data.signedUrl;
+    img.alt = "Наше совместное фото";
+
+    wrapper.appendChild(img);
+    grid.appendChild(wrapper);
+  }
+}
+
+
+function renderFinalScreen() {
+  audio.pause();
+
+  musicTitle.textContent = "Наша история";
+  musicSubtitle.textContent = "Все эти моменты теперь собраны вместе ♡";
+
+  pageContent.innerHTML = `
+    <div class="final-screen">
+
+      <p class="eyebrow">Наша история · 2025–2026</p>
+
+      <h2>И это ещё не конец…</h2>
+
+      <p class="lead">
+        Из маленьких моментов сложилась целая история.
+        Спасибо, что ты — её часть.
+      </p>
+
+      <div class="quote">
+        «Пусть впереди у нас будет ещё много страниц,
+        фотографий, песен и поводов улыбаться».
+      </div>
+
+      <div class="final-sign">
+        С любовью, для тебя ♡
+      </div>
+
+      <div class="divider"></div>
+      <div id="sofia-auth" class="sofia-auth">
+  <h3>Войти в нашу галерею ♡</h3>
+
+  <input
+    type="email"
+    id="sofia-email"
+    placeholder="Электронная почта"
+    autocomplete="username"
+  >
+
+  <input
+    type="password"
+    id="sofia-password"
+    placeholder="Пароль"
+    autocomplete="current-password"
+  >
+
+  <button id="sofia-login" type="button">
+    Войти
+  </button>
+
+  <p id="sofia-auth-message"></p>
+
+  <button id="sofia-logout" type="button" hidden>
+    Выйти из аккаунта
+  </button>
+</div>
+      <h3>А теперь твоя очередь ♡</h3>
+
+      <p class="copy">
+        Здесь ты можешь добавить наши любимые фотографии,
+        которые хочешь сохранить в этой истории.
+      </p>
+
+      <label for="sofia-photo-input" class="final-upload-button">
+        ♡ Добавить наши фотографии
+      </label>
+
+      <input
+        type="file"
+        id="sofia-photo-input"
+        accept="image/*"
+        multiple
+        hidden
+      >
+
+      <div class="final-collage" id="sofia-photo-grid"></div>
+
+      <div class="final-actions">
+        <button id="final-back">
+          ← К последней главе
+        </button>
+
+        <button class="primary" id="final-restart">
+          Прочитать сначала ♥
+        </button>
+      </div>
+
+    </div>
+  `;
+
+  document.getElementById("page-number").textContent = "ФИНАЛ";
+  document.getElementById("progress-fill").style.width = "100%";
+
+  document.getElementById("prev").disabled = false;
+  document.getElementById("next").textContent = "Сначала ↺";
+
+  loadSofiaPhotos();
+  // ===================================
+// АВТОРИЗАЦИЯ SOFIA GALLERY
+// ===================================
+
+const authMessage = document.getElementById("sofia-auth-message");
+const loginButton = document.getElementById("sofia-login");
+const logoutButton = document.getElementById("sofia-logout");
+const uploadLabel = document.querySelector(
+  'label[for="sofia-photo-input"]'
+);
+const photoInput = document.getElementById("sofia-photo-input");
+
+function updateAuthUI(user) {
+  const isLoggedIn = Boolean(user);
+
+  loginButton.hidden = isLoggedIn;
+  logoutButton.hidden = !isLoggedIn;
+
+  document.getElementById("sofia-email").hidden = isLoggedIn;
+  document.getElementById("sofia-password").hidden = isLoggedIn;
+
+  uploadLabel.hidden = !isLoggedIn;
+  photoInput.disabled = !isLoggedIn;
+
+  authMessage.textContent = isLoggedIn
+    ? "Ты вошёл в нашу галерею ♡"
+    : "Войди, чтобы увидеть и добавлять фотографии.";
+}
+
+// Проверяем, сохранён ли вход с прошлого посещения
+async function checkSofiaSession() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) {
+    authMessage.textContent = "Ошибка проверки входа: " + error.message;
+    return;
+  }
+
+  updateAuthUI(data.session?.user || null);
+}
+
+checkSofiaSession();
+
+// Вход
+loginButton.addEventListener("click", async () => {
+  const email = document.getElementById("sofia-email").value.trim();
+  const password = document.getElementById("sofia-password").value;
+
+  if (!email || !password) {
+    authMessage.textContent = "Введи почту и пароль.";
+    return;
+  }
+
+  loginButton.disabled = true;
+  authMessage.textContent = "Выполняется вход...";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  loginButton.disabled = false;
+
+  if (error) {
+    authMessage.textContent = "Ошибка входа: " + error.message;
+    return;
+  }
+
+  updateAuthUI(data.user);
+});
+
+// Выход
+logoutButton.addEventListener("click", async () => {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    authMessage.textContent = "Ошибка выхода: " + error.message;
+    return;
+  }
+
+  updateAuthUI(null);
+  authMessage.textContent = "Ты вышел из галереи.";
+});
+
+// ===================================
+// ЗАГРУЗКА ФОТОГРАФИЙ В SUPABASE
+// ===================================
+
+photoInput.addEventListener("change", async (e) => {
+  const files = Array.from(e.target.files || []);
+
+  const { data: sessionData } =
+    await supabaseClient.auth.getSession();
+
+  const user = sessionData.session?.user;
+
+  if (!user) {
+    authMessage.textContent = "Сначала войди в аккаунт.";
+    e.target.value = "";
+    return;
+  }
+
+  for (const file of files) {
+    if (!file.type.startsWith("image/")) {
+      authMessage.textContent = "Можно загружать только изображения.";
+      continue;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      authMessage.textContent = "Файл больше 10 МБ: " + file.name;
+      continue;
+    }
+
+    authMessage.textContent = "Загружаем " + file.name + "...";
+
+    const extension = file.name.split(".").pop().toLowerCase();
+    const filePath =
+      `${user.id}/${crypto.randomUUID()}.${extension}`;
+
+    // Загружаем файл в Storage
+    const { error: uploadError } = await supabaseClient
+      .storage
+      .from("sofia-photos")
+      .upload(filePath, file, {
+        contentType: file.type,
+        upsert: false
+      });
+
+    if (uploadError) {
+      authMessage.textContent =
+        "Ошибка загрузки: " + uploadError.message;
+      continue;
+    }
+
+    // Сохраняем информацию о фотографии в таблице
+    const { error: insertError } = await supabaseClient
+      .from("photos")
+      .insert({
+        file_path: filePath,
+        uploaded_by: user.id
+      });
+
+    if (insertError) {
+      authMessage.textContent =
+        "Файл загружен, но не удалось сохранить запись: " +
+        insertError.message;
+      continue;
+    }
+  }
+
+  e.target.value = "";
+
+  authMessage.textContent = "Фотографии сохранены в облаке ♡";
+
+  await loadSofiaPhotos();
+});
+
+  document.getElementById("final-back").addEventListener("click", () => {
+    hearts(() => {
+      index = pages.length - 1;
+      renderPage();
+    });
+  });
+
+  document.getElementById("final-restart").addEventListener("click", () => {
+    hearts(() => {
+      index = 0;
+      renderPage();
+    });
+  });
+}
+
+function addDriftingPhoto(src){
+ driftingPhotos.push(src);
+ if(driftingPhotos.length>14)driftingPhotos.shift();
+ photoDrift.innerHTML='';
+ const count=Math.min(driftingPhotos.length,10);
+ const chosen=driftingPhotos.slice(-count);
+ chosen.forEach((photo,i)=>{
+  const img=document.createElement('img');img.className='drift-photo';img.src=photo;img.alt='';
+  const left=(i%2===0?2+Math.random()*13:85+Math.random()*12);
+  const top=-10+Math.random()*105;
+  const size=76+Math.random()*76;
+  img.style.setProperty('--left',left+'vw');img.style.setProperty('--top',top+'vh');
+  img.style.setProperty('--size',size+'px');img.style.setProperty('--height',(size*(.72+Math.random()*.35))+'px');
+  img.style.setProperty('--tilt',(-12+Math.random()*24)+'deg');
+  img.style.setProperty('--duration',(23+Math.random()*22)+'s');
+  img.style.setProperty('--delay',(-Math.random()*35)+'s');
+  img.style.setProperty('--sway',(-35+Math.random()*70)+'px');
+  photoDrift.appendChild(img);
+ });
+}
+
+function updateTimer(){
+ const now=new Date();let diff=Math.max(0,now-startDate);
+ const days=Math.floor(diff/86400000);diff%=86400000;
+ const hours=Math.floor(diff/3600000);diff%=3600000;
+ const minutes=Math.floor(diff/60000);const seconds=Math.floor((diff%60000)/1000);
+ const vals={days,hours,minutes,seconds};
+ for(const [k,v] of Object.entries(vals)){const el=document.getElementById(k);if(el)el.textContent=String(v).padStart(2,'0')}
+}
+setInterval(updateTimer,1000);
+function hearts(done){
+ if(transitioning)return;
+ transitioning=true;
+ heartLayer.innerHTML='';
+ heartLayer.classList.add('active');
+ const symbols=['♥','♡','❤','💕','💗','❀'];
+ // Великі сердечка заповнюють весь екран, повністю ховаючи зміну сторінки.
+ for(let i=0;i<34;i++){
+  const h=document.createElement('span');
+  h.className='floating-heart';
+  h.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  h.style.setProperty('--x',(4+Math.random()*92)+'%');
+  h.style.setProperty('--y',(4+Math.random()*92)+'%');
+  h.style.setProperty('--dur',(0.75+Math.random()*0.55)+'s');
+  h.style.setProperty('--delay',(Math.random()*0.22)+'s');
+  h.style.setProperty('--size',(42+Math.random()*76)+'px');
+  h.style.setProperty('--rot',(-35+Math.random()*70)+'deg');
+  h.style.setProperty('--heart',['#c87983','#e6a8ae','#b77b91','#d9a18c','#efc1bd'][Math.floor(Math.random()*5)]);
+  heartLayer.appendChild(h);
+ }
+ // Тримаємо екран закритим, міняємо сторінку під завісою, потім прибираємо сердечка.
+ setTimeout(()=>{
+  done();
+  heartLayer.style.transition='opacity .42s ease';
+  heartLayer.style.opacity='0';
+  setTimeout(()=>{
+   heartLayer.classList.remove('active');
+   heartLayer.innerHTML='';
+   heartLayer.style.transition='';
+   heartLayer.style.opacity='';
+   transitioning=false;
+   window.scrollTo({top:0,behavior:'smooth'});
+  },460);
+ },1850);
+}
+document.getElementById('next').addEventListener('click',()=>{
+  if(index===pages.length){hearts(()=>{index=0;renderPage()});return}
+  if(index===pages.length-1){hearts(()=>{index=pages.length;renderFinalScreen()});return}
+  hearts(()=>{index++;renderPage()});
+});
+document.getElementById('prev').addEventListener('click',()=>{if(index===pages.length){hearts(()=>{index=pages.length-1;renderPage()});return}if(index>0){index--;renderPage();window.scrollTo({top:0,behavior:'smooth'})}});
+</script>
+</body>
+</html>
